@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using WindowsFormsApp.Constants;
 using WindowsFormsApp.Models;
 
@@ -86,6 +87,86 @@ namespace WindowsFormsApp.Services
             }
 
             return cart;
+        }
+
+        public static bool CanDelete(Order order)
+        {
+            // STUD Заказ в закрытом периоде удалить нельзя.
+            if (order.OrderId <= Constant.LastOrderInClosedPeriod)
+            {
+                return false;
+            }
+
+            // STUD Менеджер и администратор могут удалить любой заказ.
+            // А авторизованный пользователь увидит только свой
+            // заказ в статусе корзина - тоже может его удалить.
+            return true;
+        }
+
+        public static bool CanEdit(Order order)
+        {
+            // STUD Администратор может редактировать любой заказ
+            // (кроме попадающих в закрытый период).
+            // Т.е. может ли данный пользователь вносить - вносить изменения в таблицу Order.
+
+            // STUD Редактирует заказы только администратор.
+            // Редактировать заказ а закрытом периде нельзя.
+
+            return UserSession.User.IsAdmin() && order.OrderId > Constant.LastOrderInClosedPeriod;
+        }
+
+        public static bool CanEditAndConfirmCart(Order order)
+        {
+            // Принцип: если может редактировать, может и подтвердить заказ.
+
+            // Администратор может все.
+            // Авторизованный пользователь и менеджер: может манимулировать
+            // только заказом, который он сам создал.
+
+            bool can = false;
+
+            // Только корзины (отсекли подтвержденные заказы).
+            // Администратор перед редактированием должен перевести
+            // заказ в статус "Корзина".
+            if (CartExists())
+            {
+                if (UserSession.User.IsAdmin())
+                {
+                    can = true;
+                }
+                else
+                {
+                    // Только те заказы, которые сам создал.
+                    Order cart = GetCart();
+                    can = cart.OrderId == order.OrderId;
+                }
+            }
+
+            return can;
+        }
+
+        internal static void RecalculateStock()
+        {
+            throw new NotImplementedException();
+        }
+
+        internal static void DeleteOrder(Order order)
+        {
+            // STUD Запросить подтверждение.
+            DialogResult confirmed = MessageBox.Show("Удалить безвозвратно?",
+                "Удалить безвозвратно?", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+
+            if (confirmed != DialogResult.OK)
+            {
+                return;
+            }
+
+            // STUD Удалить заказ.
+            Program.context.Order.Remove(order);
+            Program.context.SaveChanges();
+
+            // STUD Сообщить пользователю.
+            MessageBox.Show($"Заказ {order.OrderId} удалён.", $"Заказ {order.OrderId} удалён.", MessageBoxButtons.OK);
         }
     }
 }

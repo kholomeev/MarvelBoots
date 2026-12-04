@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using WindowsFormsApp.Models;
+using WindowsFormsApp.Services;
 
 namespace WindowsFormsApp.Forms
 {
@@ -23,6 +24,19 @@ namespace WindowsFormsApp.Forms
         {
             SelectData();
             ShowInfo();
+            ShowConfirmIcon();
+            ShowDeleteIcon();
+            SetTitle($"Заказ {EntityId}");
+        }
+
+        private void ShowDeleteIcon()
+        {
+            deletePictureBox.Visible = OrderManager.CanDelete(_order);
+        }
+
+        private void ShowConfirmIcon()
+        {
+            confirmPictureBox.Visible = OrderManager.CanEditAndConfirmCart(_order);
         }
 
         private void ShowInfo()
@@ -37,6 +51,16 @@ namespace WindowsFormsApp.Forms
             statusLabel.Text = $"Статус: {_order.Status}";
             grandTotalLabel.Text = $"Итого по заказу:\n{_order.GrandTotal()} руб.";
 
+        }
+
+        private void deletePictureBox_Click(object sender, EventArgs e)
+        {
+            // STUD Удалить заказ.
+            OrderManager.DeleteOrder(_order);
+            // STUD Пересчитать итоги.
+            OrderManager.RecalculateStock();
+            // STUD Переадресация без сохранения истории.
+            FormManager.NavigateTo(new ProductListForm(), this, false);
         }
     }
 }
