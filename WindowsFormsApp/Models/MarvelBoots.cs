@@ -8,7 +8,7 @@ namespace WindowsFormsApp.Models
     public partial class MarvelBoots : DbContext
     {
         public MarvelBoots()
-            : base("name=MarvelBoots")
+            : base("name=MarvelBoots2")
         {
         }
 

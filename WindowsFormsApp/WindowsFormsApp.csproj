@@ -235,6 +235,7 @@
     <Compile Include="Services\AuthManager.cs" />
     <Compile Include="Services\FormManager.cs" />
     <Compile Include="Services\OrderManager.cs" />
+    <Compile Include="Services\OrderValidator.cs" />
     <Compile Include="Services\ProductManager.cs" />
     <Compile Include="Services\StockValidator.cs" />
     <Compile Include="Services\UserSession.cs" />

@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using WindowsFormsApp.Constants;
 using WindowsFormsApp.Models;
 using WindowsFormsApp.Services;
 using WindowsFormsApp.UserControls;
@@ -71,6 +72,18 @@ namespace WindowsFormsApp.Forms
             ProductManager.RecalculateStock();
             // STUD Переадресация без сохранения истории.
             FormManager.NavigateTo(new ProductListForm(), this, false);
+        }
+
+        private void confirmPictureBox_Click(object sender, EventArgs e)
+        {
+            // STUD Подтвердить заказ.
+            OrderManager.UpdateOrder(_order, DateTime.Now, Constant.Confirmed);
+
+            // STUD Пересчитать итоги.
+            ProductManager.RecalculateStock();
+
+            // STUD Переадресация.
+            FormManager.NavigateTo(new ProductListForm(), this);
         }
     }
 }

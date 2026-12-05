@@ -30,7 +30,7 @@ namespace WindowsFormsApp.UserControls
         private void InitializeComponent()
         {
             this.manufacturerLabel = new System.Windows.Forms.Label();
-            this.categoryLabel = new System.Windows.Forms.Label();
+            this.sizeLabel = new System.Windows.Forms.Label();
             this.stockLabel = new System.Windows.Forms.Label();
             this.photoPictureBox = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -38,6 +38,7 @@ namespace WindowsFormsApp.UserControls
             this.totalLabel = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.priceLabel = new System.Windows.Forms.Label();
+            this.deleteButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.photoPictureBox)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -53,14 +54,14 @@ namespace WindowsFormsApp.UserControls
             this.manufacturerLabel.Text = "label1";
             this.manufacturerLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
-            // categoryLabel
+            // sizeLabel
             // 
-            this.categoryLabel.AutoSize = true;
-            this.categoryLabel.Location = new System.Drawing.Point(0, 33);
-            this.categoryLabel.Name = "categoryLabel";
-            this.categoryLabel.Size = new System.Drawing.Size(35, 13);
-            this.categoryLabel.TabIndex = 2;
-            this.categoryLabel.Text = "label2";
+            this.sizeLabel.AutoSize = true;
+            this.sizeLabel.Location = new System.Drawing.Point(0, 33);
+            this.sizeLabel.Name = "sizeLabel";
+            this.sizeLabel.Size = new System.Drawing.Size(35, 13);
+            this.sizeLabel.TabIndex = 2;
+            this.sizeLabel.Text = "label2";
             // 
             // stockLabel
             // 
@@ -82,6 +83,7 @@ namespace WindowsFormsApp.UserControls
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.deleteButton);
             this.panel1.Controls.Add(this.idLabel);
             this.panel1.Controls.Add(this.totalLabel);
             this.panel1.Location = new System.Drawing.Point(607, 20);
@@ -114,7 +116,7 @@ namespace WindowsFormsApp.UserControls
             // 
             this.panel2.Controls.Add(this.priceLabel);
             this.panel2.Controls.Add(this.manufacturerLabel);
-            this.panel2.Controls.Add(this.categoryLabel);
+            this.panel2.Controls.Add(this.sizeLabel);
             this.panel2.Controls.Add(this.stockLabel);
             this.panel2.Location = new System.Drawing.Point(147, 20);
             this.panel2.Name = "panel2";
@@ -125,12 +127,24 @@ namespace WindowsFormsApp.UserControls
             // 
             this.priceLabel.Cursor = System.Windows.Forms.Cursors.Arrow;
             this.priceLabel.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.priceLabel.Location = new System.Drawing.Point(0, 88);
+            this.priceLabel.Location = new System.Drawing.Point(0, 59);
             this.priceLabel.Name = "priceLabel";
-            this.priceLabel.Size = new System.Drawing.Size(454, 33);
+            this.priceLabel.Size = new System.Drawing.Size(454, 62);
             this.priceLabel.TabIndex = 4;
             this.priceLabel.Text = "label1";
-            this.priceLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // deleteButton
+            // 
+            this.deleteButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(112)))), ((int)(((byte)(178)))), ((int)(((byte)(175)))));
+            this.deleteButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.deleteButton.Location = new System.Drawing.Point(0, 49);
+            this.deleteButton.Margin = new System.Windows.Forms.Padding(20);
+            this.deleteButton.Name = "deleteButton";
+            this.deleteButton.Size = new System.Drawing.Size(118, 23);
+            this.deleteButton.TabIndex = 4;
+            this.deleteButton.Text = "Удалить";
+            this.deleteButton.UseVisualStyleBackColor = false;
+            this.deleteButton.Click += new System.EventHandler(this.deleteButton_Click);
             // 
             // OrderProductUserControl
             // 
@@ -156,12 +170,13 @@ namespace WindowsFormsApp.UserControls
 
         private System.Windows.Forms.PictureBox photoPictureBox;
         private System.Windows.Forms.Label manufacturerLabel;
-        private System.Windows.Forms.Label categoryLabel;
+        private System.Windows.Forms.Label sizeLabel;
         private System.Windows.Forms.Label stockLabel;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label idLabel;
         private System.Windows.Forms.Label totalLabel;
         private System.Windows.Forms.Label priceLabel;
+        private System.Windows.Forms.Button deleteButton;
     }
 }

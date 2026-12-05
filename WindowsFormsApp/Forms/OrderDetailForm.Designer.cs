@@ -31,12 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OrderDetailForm));
             this.flowLayoutPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.panel = new System.Windows.Forms.Panel();
-            this.clientLabel = new System.Windows.Forms.Label();
-            this.dateLabel = new System.Windows.Forms.Label();
-            this.statusLabel = new System.Windows.Forms.Label();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.grandTotalLabel = new System.Windows.Forms.Label();
             this.deletePictureBox = new System.Windows.Forms.PictureBox();
             this.confirmPictureBox = new System.Windows.Forms.PictureBox();
@@ -53,8 +47,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.deletePictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.confirmPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.SuspendLayout();
             // 
             // splitContainer1
@@ -123,6 +115,7 @@
             this.confirmPictureBox.TabIndex = 7;
             this.confirmPictureBox.TabStop = false;
             this.confirmPictureBox.Visible = false;
+            this.confirmPictureBox.Click += new System.EventHandler(this.confirmPictureBox_Click);
             // 
             // pictureBox3
             // 
@@ -182,8 +175,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.deletePictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.confirmPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.ResumeLayout(false);
 
         }

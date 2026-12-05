@@ -29,5 +29,10 @@ namespace WindowsFormsApp.Services
                 throw new ValidationException($"Вы заказываете {toBeOrdered} с учетом товара в корзине. Это больше, чем есть на складе. Товарный запас {shoesSize.PairQuantity} шт.");
             }
         }
+
+        internal static void NonNegative(Order order)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
