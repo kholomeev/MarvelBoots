@@ -44,7 +44,7 @@ namespace WindowsFormsApp.Forms
         {
             if (UserSession.User != null)
             {
-                fullNameLabel.Text = $"{UserSession.User}";
+                fullNameLabel.Text = $"{UserSession.User.LastName} {UserSession.User.Name} {UserSession.User.PatronymicName}";
                 roleLabel.Text = UserSession.User.UserRole;
             }
         }

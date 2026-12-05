@@ -48,7 +48,7 @@ namespace WindowsFormsApp.Forms
         {
             confirmPictureBox.Visible = OrderManager.CanEditAndConfirmCart(_order);
         }
-
+        
         private void ShowInfo()
         {
             _order = Program.context.Order.Find(EntityId);
