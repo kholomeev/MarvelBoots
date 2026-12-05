@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using WindowsFormsApp.Models;
 using WindowsFormsApp.Services;
+using WindowsFormsApp.UserControls;
 
 namespace WindowsFormsApp.Forms
 {
@@ -22,11 +23,20 @@ namespace WindowsFormsApp.Forms
 
         private void OrderDetailForm_Load(object sender, EventArgs e)
         {
-            SelectData();
             ShowInfo();
+            SelectData();
             ShowConfirmIcon();
             ShowDeleteIcon();
             SetTitle($"Заказ {EntityId}");
+            ShowOrderProduct();
+        }
+
+        private void ShowOrderProduct()
+        {
+            foreach (OrderProduct op in _order.OrderProduct)
+            {
+                flowLayoutPanel.Controls.Add(new OrderProductUserControl(op));
+            }
         }
 
         private void ShowDeleteIcon()
@@ -58,7 +68,7 @@ namespace WindowsFormsApp.Forms
             // STUD Удалить заказ.
             OrderManager.DeleteOrder(_order);
             // STUD Пересчитать итоги.
-            OrderManager.RecalculateStock();
+            ProductManager.RecalculateStock();
             // STUD Переадресация без сохранения истории.
             FormManager.NavigateTo(new ProductListForm(), this, false);
         }

@@ -45,5 +45,10 @@ namespace WindowsFormsApp.Models
         {
             return UserRole == "Администратор";
         }
+
+        public override string ToString()
+        {
+            return $"{LastName} {Name} {PatronymicName}"; 
+        }
     }
 }

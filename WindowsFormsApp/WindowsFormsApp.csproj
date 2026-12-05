@@ -235,8 +235,15 @@
     <Compile Include="Services\AuthManager.cs" />
     <Compile Include="Services\FormManager.cs" />
     <Compile Include="Services\OrderManager.cs" />
+    <Compile Include="Services\ProductManager.cs" />
     <Compile Include="Services\StockValidator.cs" />
     <Compile Include="Services\UserSession.cs" />
+    <Compile Include="UserControls\OrderProductUserControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\OrderProductUserControl.Designer.cs">
+      <DependentUpon>OrderProductUserControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\ProductControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -274,6 +281,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="UserControls\OrderProductUserControl.resx">
+      <DependentUpon>OrderProductUserControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\ProductControl.resx">
       <DependentUpon>ProductControl.cs</DependentUpon>
     </EmbeddedResource>

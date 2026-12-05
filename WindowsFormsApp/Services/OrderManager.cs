@@ -40,7 +40,7 @@ namespace WindowsFormsApp.Services
             return order;
         }
 
-        public static  bool CartExists()
+        public static bool CartExists()
         {
             // STUD У текущего пользователя информационной системы
             // есть доступ к корзине?
@@ -143,11 +143,6 @@ namespace WindowsFormsApp.Services
             }
 
             return can;
-        }
-
-        internal static void RecalculateStock()
-        {
-            throw new NotImplementedException();
         }
 
         internal static void DeleteOrder(Order order)
