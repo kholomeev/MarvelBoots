@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using WindowsFormsApp.Models;
 
 namespace WindowsFormsApp.Services
@@ -7,7 +8,12 @@ namespace WindowsFormsApp.Services
     {
         internal static void NotEmpty(Order order)
         {
-            throw new NotImplementedException();
+            bool orderProductExist = order.OrderProduct.Count > 0;
+
+            if (!orderProductExist)
+            {
+                throw new ValidationException("Нельзя подтвердить заказ без товарных позиций.");
+            }
         }
     }
 }

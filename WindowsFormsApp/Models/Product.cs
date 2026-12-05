@@ -144,5 +144,9 @@ namespace WindowsFormsApp.Models
             return String.Join(", ", sizes);
         }
 
+        public override string ToString()
+        {
+            return $"Id: {ProductId} ({ProductName})";
+        }
     }
 }

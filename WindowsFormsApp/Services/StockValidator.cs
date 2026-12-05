@@ -32,7 +32,17 @@ namespace WindowsFormsApp.Services
 
         internal static void NonNegative(Order order)
         {
-            throw new NotImplementedException();
+            // STUD
+            // Заказ при подтверждении не формирует
+            // отрицательных остатков.
+            foreach (OrderProduct op in order.OrderProduct)
+            {
+                ShoesSize shoesSize = Program.context.ShoesSize.Where(cur => cur.ProductId == op.IdProduct && cur.Size == op.Size).FirstOrDefault();
+                if (shoesSize.PairQuantity < op.Amount)
+                {
+                    throw new ValidationException($"По товарной позиции {shoesSize.Product}, размер {shoesSize.Size} заказывается товара больше, чем есть на складе. На складе: {shoesSize.PairQuantity}");
+                }
+            }
         }
     }
 }
