@@ -99,7 +99,7 @@ namespace WindowsFormsApp.Forms
 
         private void OrderButton_Click(object sender, EventArgs e)
         {
-            FormManager.NavigateTo(new OrderForm(), this);
+            FormManager.NavigateTo(new OrderListForm(), this);
         }
     }
 }

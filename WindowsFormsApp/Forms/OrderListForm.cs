@@ -7,15 +7,37 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using WindowsFormsApp.Models;
+using WindowsFormsApp.UserControls;
 
 namespace WindowsFormsApp.Forms
 {
     public partial class OrderListForm : ParentForm
     {
+        private List<Order> _orders;
         public OrderListForm()
         {
             InitializeComponent();
             SetTitle("Список заказов");
+        }
+
+        private void OrderListForm_Load(object sender, EventArgs e)
+        {
+            SelectOrders();
+            ShowOrders();
+        }
+
+        private void ShowOrders()
+        {
+            foreach (Order order in _orders)
+            {
+                flowLayoutPanel1.Controls.Add(new OrderUserControl(order));
+            }
+        }
+
+        private void SelectOrders()
+        {
+            _orders = Program.context.Order.OrderBy(o => o.OrderDate).ToList();
         }
     }
 }

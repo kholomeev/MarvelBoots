@@ -590,7 +590,6 @@ C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\bin\Debug\zh-
 C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.Forms.LoginForm.resources
 C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.Forms.OrderAddUpdateForm.resources
 C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.Forms.OrderDetailForm.resources
-C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.Forms.OrderForm.resources
 C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.Forms.ParentForm.resources
 C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.Forms.ProductDetailForm.resources
 C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.Forms.ProductListForm.resources
@@ -600,3 +599,5 @@ C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\Win
 C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.csproj.GenerateResource.cache
 C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.csproj.CoreCompileInputs.cache
 C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsF.5F5EF213.Up2Date
+C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.Forms.OrderListForm.resources
+C:\Users\Kirill\source\repos\kholomeev\MarvelBoots\WindowsFormsApp\obj\Debug\WindowsFormsApp.UserControls.OrderUserControl.resources
