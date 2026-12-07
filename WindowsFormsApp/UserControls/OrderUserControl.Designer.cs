@@ -86,6 +86,7 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(711, 70);
             this.panel3.TabIndex = 8;
+            this.panel3.Click += new System.EventHandler(this.panel3_Click);
             // 
             // OrderUserControl
             // 

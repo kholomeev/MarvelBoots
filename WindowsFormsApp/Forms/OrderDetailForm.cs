@@ -30,8 +30,22 @@ namespace WindowsFormsApp.Forms
             ShowDeleteIcon();
             SetTitle($"Заказ {EntityId}");
             ShowOrderProduct();
+            HighlightClosedPeriod();
+            ShowEditIcon();
         }
 
+        private void ShowEditIcon()
+        {
+            pictureBox2.Visible = OrderManager.CanEdit(_order);
+        }
+
+        private void HighlightClosedPeriod()
+        {
+            if (_order.OrderId <= Constant.LastOrderInClosedPeriod)
+            {
+                BackColor = Color.LightGray;
+            }
+        }
         private void ShowOrderProduct()
         {
             foreach (OrderProduct op in _order.OrderProduct)
@@ -68,8 +82,10 @@ namespace WindowsFormsApp.Forms
         {
             // STUD Удалить заказ.
             OrderManager.DeleteOrder(_order);
+
             // STUD Пересчитать итоги.
             ProductManager.RecalculateStock();
+
             // STUD Переадресация без сохранения истории.
             FormManager.NavigateTo(new ProductListForm(), this, false);
         }

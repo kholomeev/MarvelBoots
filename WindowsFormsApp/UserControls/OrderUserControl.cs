@@ -8,7 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using WindowsFormsApp.Constants;
+using WindowsFormsApp.Forms;
 using WindowsFormsApp.Models;
+using WindowsFormsApp.Services;
 
 namespace WindowsFormsApp.UserControls
 {
@@ -21,6 +23,15 @@ namespace WindowsFormsApp.UserControls
             InitializeComponent();
             ShowInfo();
             HighlightUnconfirmed();
+            HighlightClosedPeriod();
+        }
+
+        private void HighlightClosedPeriod()
+        {
+            if (_order.OrderId <= Constant.LastOrderInClosedPeriod)
+            {
+                BackColor = Color.LightGray;
+            }
         }
 
         private void HighlightUnconfirmed()
@@ -37,6 +48,16 @@ namespace WindowsFormsApp.UserControls
             dateLabel.Text = $"Дата: {_order.OrderDate}";
             clientLabel.Text = $"Клиент: {_order.User}";
             statusLabel.Text = $"Статус: {_order.Status}";
+        }
+
+        private void panel3_Click(object sender, EventArgs e)
+        {
+            OrderListForm currentForm = (OrderListForm)this.Parent.Parent.Parent.Parent;
+
+            OrderDetailForm whereTo = new OrderDetailForm();
+            whereTo.EntityId = _order.OrderId;
+
+            FormManager.NavigateTo(whereTo, currentForm);
         }
     }
 }
